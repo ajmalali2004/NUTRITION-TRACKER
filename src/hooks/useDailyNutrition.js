@@ -8,7 +8,7 @@
  * allows reuse and testing
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { calculateTotalNutrition } from '../services/calculationEngine';
 import { format } from 'date-fns';
 
@@ -37,22 +37,11 @@ export const useDailyNutrition = () => {
     fiber: 0,
   });
 
-  // Load foods from localStorage when component first mounts
-  useEffect(() => {
-    loadFoodsFromStorage();
-  }, [today]); // Re-load if date changes (next day)
-
-  // Recalculate totals whenever foodsToday changes
-  useEffect(() => {
-    const newTotal = calculateTotalNutrition(foodsToday);
-    setDailyTotal(newTotal);
-  }, [foodsToday]);
-
   /**
    * Load today's foods from browser storage (localStorage)
    * localStorage is like a small database built into the browser
    */
-  const loadFoodsFromStorage = () => {
+  const loadFoodsFromStorage = useCallback(() => {
     try {
       const stored = localStorage.getItem(`foods-${today}`);
       const foods = stored ? JSON.parse(stored) : [];
@@ -61,7 +50,18 @@ export const useDailyNutrition = () => {
       console.error('Error loading foods:', error);
       setFoodsToday([]);
     }
-  };
+  }, [today]);
+
+  // Load foods from localStorage when component first mounts
+  useEffect(() => {
+    loadFoodsFromStorage();
+  }, [today, loadFoodsFromStorage]); // Re-load if date changes (next day)
+
+  // Recalculate totals whenever foodsToday changes
+  useEffect(() => {
+    const newTotal = calculateTotalNutrition(foodsToday);
+    setDailyTotal(newTotal);
+  }, [foodsToday]);
 
   /**
    * Save foods to localStorage

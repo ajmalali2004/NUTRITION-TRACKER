@@ -10,7 +10,7 @@
  * making it reusable across different screens/formats
  */
 
-import { RECOMMENDED_DAILY_INTAKE, STATUS_COLORS, THRESHOLD } from './constants';
+import { RECOMMENDED_DAILY_INTAKE, STATUS_COLORS } from './constants';
 
 /**
  * Calculates the percentage of recommended intake achieved

@@ -59,7 +59,7 @@ const DailyDashboard = ({ dailyTotal = {}, foods = [] }) => {
         <p className="foods-count">
           {foods.length === 0
             ? '👀 Start by adding a food item'
-            : `✓ You\'ve logged ${foods.length} food${foods.length !== 1 ? 's' : ''} today`}
+            : `✓ You've logged ${foods.length} food${foods.length !== 1 ? 's' : ''} today`}
         </p>
       </div>
 
