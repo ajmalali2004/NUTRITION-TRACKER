@@ -1,0 +1,195 @@
+/* FOOD_LIST.CSS */
+
+.food-list {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.food-list h3 {
+  color: var(--text-dark);
+  margin-bottom: var(--spacing-md);
+  font-size: 1.2em;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-xl);
+  background-color: var(--light-bg);
+  border-radius: var(--radius-md);
+  color: var(--text-light);
+  font-style: italic;
+  font-size: 1em;
+}
+
+/* Foods Container */
+.foods-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+/* Food Card */
+.food-card {
+  background: var(--light-bg);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border-left: 4px solid var(--primary-color);
+  transition: all 0.3s ease;
+}
+
+.food-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateX(4px);
+}
+
+/* Card Header */
+.food-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--spacing-md);
+  background: linear-gradient(135deg, #f5f7fa, #f0f0f0);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.food-card-header > div {
+  flex: 1;
+}
+
+.food-name {
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0 0 var(--spacing-xs) 0;
+  font-size: 1.1em;
+}
+
+.food-serving {
+  font-size: 0.85em;
+  color: var(--text-light);
+  margin: 0;
+}
+
+.btn-remove {
+  background-color: var(--danger-color);
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+  min-width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.btn-remove:hover {
+  background-color: #d32f2f;
+  transform: scale(1.1);
+}
+
+/* Nutrition Grid */
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+}
+
+.nutrition-item {
+  text-align: center;
+  padding: var(--spacing-sm);
+  background: white;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nutrition-item .label {
+  font-size: 0.8em;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.nutrition-item .value {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.nutrition-item .unit {
+  font-size: 0.75em;
+  color: var(--text-light);
+}
+
+/* Food Time */
+.food-time {
+  padding: 0 var(--spacing-md) var(--spacing-md);
+  font-size: 0.8em;
+  color: var(--text-light);
+}
+
+/* Scrollbar Styling */
+.foods-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.foods-container::-webkit-scrollbar-track {
+  background: var(--light-bg);
+  border-radius: 10px;
+}
+
+.foods-container::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 10px;
+}
+
+.foods-container::-webkit-scrollbar-thumb:hover {
+  background: #45a049;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .nutrition-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .nutrition-item .label {
+    font-size: 0.75em;
+  }
+
+  .nutrition-item .value {
+    font-size: 1.1em;
+  }
+
+  .foods-container {
+    max-height: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .nutrition-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .food-card-header {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .food-card-header > div {
+    width: 100%;
+  }
+
+  .btn-remove {
+    align-self: flex-start;
+  }
+}
